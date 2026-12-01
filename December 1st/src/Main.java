@@ -8,6 +8,7 @@ void main() throws IOException {
     List<String> data = fileReader.readAllLines();
     TreeMap<String, Integer> ids = new TreeMap<>();
     HashSet<String> mostCommonIds = new HashSet<>();
+    HashSet<String> leastCommonIds = new HashSet<>();
 
     for (String line : data) {
 
@@ -22,6 +23,12 @@ void main() throws IOException {
             mostCommonIds.add(line);
         }
     }
-    System.out.println(mostCommonIds);
+    // System.out.println(mostCommonIds);
+    for (String line : ids.keySet()) { // again, not perfect solution, but correct answer and a good Java practice
+        if (ids.get(line) < 3) {
+            leastCommonIds.add(line);
+        }
+    }
+    // System.out.println(leastCommonIds);
 }
 
